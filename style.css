@@ -1,0 +1,307 @@
+/* ---------------------------- */
+/*             RESET            */
+/* ---------------------------- */
+
+/* https://piccalil.li/blog/a-modern-css-reset/ */
+
+/* Box sizing */
+/* Pseudo elements are also included since it is not automatically selected. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* Calculating widths & heights easier */
+}
+
+/* Reset margins */
+/* Can be used to battle "collapsing margins" */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure,
+picture {
+    margin: 0;
+}
+
+
+/* Design requires no bold to be used. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    font-weight: 400;
+}
+
+
+/* Make images easier to work with */
+img,
+picture {
+    max-width: 100%;
+    /* display: block; */
+    /* This element has been commented out, since the "hidden" attribute won't work when display block is enabled. */
+}
+
+/* Make forms elements easier to work with */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    /* Default: font properties are not inherited for these elements */
+}
+
+/* Remove animations for people who've turned them off */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ---------------------------- */
+/*      CUSTOM PROPERTIES       */
+/* ---------------------------- */
+:root {
+    transition-behavior: allow-discrete;
+    /* Allow for discrete rules to be animatable. Copy this to the location where it is used. This property is not inherited.*/
+    interpolate-size: allow-keywords;
+    /* Allows for animating to height auto */
+
+    /* Colors */
+    /* --- Neutral --- */
+    --clr-neut-0: hsl(0, 0%, 100%);
+    --clr-neut-300: hsl(252, 6%, 83%);
+    --clr-neut-500: hsl(245, 15%, 58%);
+    --clr-neut-700: hsl(245, 19%, 35%);
+    --clr-neut-900: hsl(248, 70%, 10%);
+
+    --clr-neut-700-pass: hsla(245, 19%, 35%, 0.397);
+
+    /* --- Primary --- */
+    --clr-orange-500: hsl(7, 88%, 67%);
+    --clr-orange-700: hsl(7, 71%, 60%);
+
+    /* --- Gradient colors --- */
+    --clr-gradient-orange: ( hsl(7, 86%, 67%) to hsl(0, 0%, 100%) );
+
+    /* Font */
+    /* --- Font size --- */
+    --fs-label: 1.25rem;
+
+    /* --- Font family --- */
+    --ff-Inconsolata: "Inconsolata", monospace;
+
+    /* --- Font weight --- */
+    --fw-400: 400;
+    --fw-500: 500;
+    --fw-700: 700;
+    --fw-800: 800;
+
+    /* Padding */
+    --padding-def: 1rem;
+
+    /* Gap */
+    --gap-def: 2rem;
+    --gap-small: 1rem;
+
+    /* Border radius */
+    --br-def: 0.5rem;
+
+}
+
+/* ---------------------------- */
+/*       UTILITY CLASSES        */
+/* ---------------------------- */
+.fw-800 {
+    font-weight: var(--fw-800);
+}
+
+/* ---------------------------- */
+/*        PAGE SPECIFICS        */
+/* ---------------------------- */
+body {
+    /* positioning */
+    position: relative;
+    /* background */
+    background-color: var(--clr-neut-900);
+    background-image: url(./assets/images/background-mobile.png);
+    background-size: cover;
+
+    /* font */
+    color: var(--clr-neut-0);
+    font-family: var(--ff-Inconsolata);
+    font-weight: var(--fw-400);
+    font-size: var(--fs-label);
+
+    max-width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+/* --------------------------------------------- */
+/* -- Concentrical circles -- */
+.background {
+    z-index: -10;
+}
+
+.background img:first-child {
+    position: absolute;
+    top: -2rem;
+    left: -1.5rem;
+}
+
+/* -- Vertical lines -- */
+.background img:nth-child(2) {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: auto;
+    height: 100vh;
+    max-width: none;
+}
+
+/* -- Squigly line - top right -- */
+.background img:nth-child(3) {
+    position: absolute;
+    width: 120px;
+    right: 0;
+    top: -3rem;
+}
+
+/* -- Squigly line - bottom left -- */
+.background img:nth-child(4) {
+    position: absolute;
+    left: 0;
+    bottom: -5rem;
+    width: 200px;
+    height: 300px;
+}
+
+/* --------------------------------------------- */
+
+/* Page contents */
+.content {
+    /* placement */
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-content: center;
+    place-items: center;
+    height: 100%;
+    gap: 1rem;
+
+    /* Z-index */
+    z-index: 5;
+
+    /* text */
+    text-align: center;
+
+    padding-inline: var(--padding-def);
+    
+}
+
+.content > header {
+    padding: 1rem;
+}
+
+h1 {
+    font-size: 1.75rem;
+}
+
+/* Style form */
+/* --------------------------------------------- */
+main section.form
+{
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-def);
+}
+
+main section.form header,
+main section.form form 
+{
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-small);
+}
+
+main section.form header p {
+    color: var(--clr-neut-300);
+}
+
+main section.form form > div:not(.upload-form) {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 0.5rem;
+}
+
+main section.form form input {
+    padding: 0.5rem;
+    background-color: var(--clr-neut-700-pass);
+    border: none;
+    outline: 1px solid var(--clr-neut-500);
+    border-radius: var(--br-def);
+}
+
+/* Drag and drop zone */
+fieldset {
+    border: none;
+    padding: 0;
+}
+
+legend {
+    text-align: left;
+}
+
+.upload {
+    padding-block: 1rem;
+    border-radius: var(--br-def);
+    border: 1px dashed var(--clr-neut-500);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gap-small);
+    color: var(--clr-neut-300);
+    background-color: var(--clr-neut-700-pass);
+}
+
+.upload button {
+    background-color: var(--clr-neut-700-pass);
+    border-radius: var(--br-def);
+    width: 50px;
+    aspect-ratio: 1;
+    border: 1px solid var(--clr-neut-700);
+}
+
+.upload-msg {
+    display: flex;
+    padding-block: 0.5rem;
+    flex-direction: row;
+    gap: 0.25rem;
+    color: var(--clr-neut-500);
+    font-size: 0.75rem;
+}
+
+button[type="submit"] {
+    padding: 1rem;
+    border-radius: var(--br-def);
+    font-weight: var(--fw-800);
+    background-color: var(--clr-orange-500);
+}
+
+/* --------------------------------------------- */

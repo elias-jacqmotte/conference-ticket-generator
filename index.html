@@ -1,57 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
 
+  <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+
   <title>Frontend Mentor | Conference ticket generator</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
 </head>
+
 <body>
+  <div class="background" aria-hidden>
+    <img src="./assets/images/pattern-circle.svg" width="120px" height="120px" alt="">
+    <img src="./assets/images/pattern-lines.svg" width="1459px" height="1024px" alt="">
+    <img src="./assets/images/pattern-squiggly-line-top.svg" width="446px" height="208px" alt="">
+    <img src="./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg" width="760px" height="530px" alt="">
+  </div>
 
-  <!-- Form starts -->
+  <div class="content">
+    <header>
+      <img src="assets/images/logo-full.svg" alt="Coding conf logo" width="209px" height="30px">
+    </header>
 
-  Your Journey to Coding Conf 2025 Starts Here!
+    <main>
+      <!-- Form starts -->
+      <section class="form">
+        <header>
+          <h1 class="fw-800">Your Journey to Coding Conf 2025 Starts Here!</h1>
+          <p>Secure your spot at next year's biggest coding conference.</p>
+        </header>
 
-  Secure your spot at next year's biggest coding conference.
+        <form>
+          <div class="upload-form">
+          <fieldset>
+            <legend>Upload Avatar</legend>
+            <div class="upload">
+              <button><img src="assets/images/icon-upload.svg" alt="upload" width="30" height="30"></button>
+              <p>Drag and drop or click to upload</p>
+            </div>
+          </fieldset>
+          <div class="upload-msg"><img src="./assets/images/icon-info.svg" alt="info" width="12" height="12">Upload your photo (JPG or PNG, max size: 500KB).</div>
+          </div>
 
-  Upload Avatar
-  Drag and drop or click to upload
-  Upload your photo (JPG or PNG, max size: 500KB).
+          <div class="name">
+            <label for="name">Full Name</label>
+            <input type="text" name="name" required>
+          </div>
 
-  Full Name
+          <div class="email">
+            <label for="email">Email Address</label>
+            <input type="email" name="email" placeholder="example@email.com" required>
+          </div>
 
-  Email Address
-  example@email.com
+          <div class="github">
+            <label for="github">GitHub Username</label>
+            <input type="text" name="github" placeholder="@yourusername" required>
+          </div>
 
-  GitHub Username
-  @yourusername
+          <button type="submit">Generate My Ticket</button>
+        </form>
+      </section>
+      <!-- Form ends -->
 
-  Generate My Ticket
+      <!-- Generated tickets starts -->
+      <section class="ticket-section" hidden>
+        <h2>Congrats, <span class="full-name gradient"><!-- Full Name --></span>! Your ticket is ready.</h2>
 
-  <!-- Form ends -->
+        <p>We've emailed your ticket to <span class="email-address"><!-- Email Address --></span> and will send updates
+          in
+          the run up to the event.</p>
 
-  <!-- Generated tickets starts -->
+        <div class="ticket">
+          <img src="./assets/images/pattern-ticket.svg" alt="/">
+          <div class="ticket-content">
+            <img src="./assets/images/logo-mark.svg" alt="Logo">
+            <div class="ticket-info">
+              <h3>Coding Conf</h3>
+              <p>Jan 31, 2025 / Austin, TX</p>
+            </div>
+          </div>
+        </div>
 
-  Congrats, <!-- Full Name -->! Your ticket is ready.
+      </section>
+      <!-- Generated tickets ends -->
+    </main>
 
-  We've emailed your ticket to <!-- Email Address --> and will send updates in the run up to the event.
-
-  Coding Conf
-  Jan 31, 2025 / Austin, TX
-
-  <!-- Generated tickets ends -->
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
+    <footer class="attribution">
+      <p>Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.</p>
+      <p>Coded by <a href="#">Elias Jacqmotte</a>.</p>
+    </footer>
   </div>
 </body>
+
 </html>

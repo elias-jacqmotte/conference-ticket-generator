@@ -69,27 +69,14 @@ Then crop/optimize/edit your image however you like, add it to your project, and
 
 ### What I learned
 
-Use this section to recap over some of your major learnings while working through this project. Writing these out and providing code samples of areas you want to highlight is a great way to reinforce your own knowledge.
+I have had a lot of trouble finding the correct way to implement the background images. Since these are splitted of into their own container, and some images were very large, the cropping looked weird.  
+Firstly I tried to use `overflow` on the image element. But this has no effect. It needs to be on the parent container.  
+Also because of my CSS reset, the maximum width of the images was set to the width of the container. This would result in cropping which is not ideal.  
+After asking ChatGPT, I understood what I did wrong.  
 
-To see how you can add code snippets, see below:
+I have set my container to be maximum 100vw big, and have an overflow of hidden. This will make sure that everything which is bigger than 100vw, will be hidden.  
+On the image itself, I have set the width to 'auto' and the height to `100vh` to match the maximum height of the page.
 
-```html
-<h1>Some HTML code I'm proud of</h1>
-```
-```css
-.proud-of-this-css {
-  color: papayawhip;
-}
-```
-```js
-const proudOfThisFunc = () => {
-  console.log('🎉')
-}
-```
-
-If you want more help with writing markdown, we'd recommend checking out [The Markdown Guide](https://www.markdownguide.org/) to learn more.
-
-**Note: Delete this note and the content within this section and replace with your own learnings.**
 
 ### Continued development
 
