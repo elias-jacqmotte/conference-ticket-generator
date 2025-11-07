@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
 
+  <script src="index.js" defer></script>
+
   <title>Frontend Mentor | Conference ticket generator</title>
 </head>
 
@@ -42,28 +44,45 @@
             <fieldset>
               <legend>Upload Avatar</legend>
               <div class="upload">
-                <button><img src="assets/images/icon-upload.svg" alt="upload" width="30" height="30"></button>
+                <label for="avatar">
+                  <img src="assets/images/icon-upload.svg" alt="upload" width="35px" height="35px">
+                </label>
+                <input class="sr-only" 
+                type="file" 
+                id="avatar" 
+                required
+                accept=".png, .jpg, .jpeg">
+                <!-- <img src="assets/images/icon-upload.svg" alt="upload" width="30px" height="30px"> -->
                 <p>Drag and drop or click to upload</p>
               </div>
+
+              <div class="view-upload hidden">
+                <img class="uploaded-image" width="50px" height="50px"></img>
+                <div>
+                  <button class="remove-image">Remove image</button>
+                  <button class="change-image">Change image</button>
+                </div>
+              </div>
             </fieldset>
-            <p class="upload-msg"><img src="./assets/images/icon-info.svg" alt="info" width="12" height="12">Upload
-              your photo (JPG or PNG, max size: 500KB).</p>
+            <p class="info-msg"><span class="icon-info"></span><span class="msg">Upload your photo (JPG or PNG, max size: 500KB).</span></p>
           </div>
 
           <div class="name">
             <label for="name">Full Name</label>
-            <input type="text" name="name" required>
+            <input type="text" id="name" required>
+            <p class="info-msg hidden" hidden aria-live="polite"><span class="icon-info"></span><span class="msg">Please enter a name.</span></p>
           </div>
 
           <div class="email">
             <label for="email">Email Address</label>
-            <input type="email" name="email" placeholder="example@email.com" required>
-            <p class="error-msg" aria-live="polite"><img src="./assets/images/icon-info.svg" alt="error" width="12px" height="12px">Please enter a valid email address</p>
+            <input type="email" id="email" placeholder="example@email.com" required>
+            <p class="info-msg hidden" hidden aria-live="polite"><span class="icon-info"></span><span class="msg">Please enter a valid email address.</span></p>
           </div>
 
           <div class="github">
             <label for="github">GitHub Username</label>
-            <input type="text" name="github" placeholder="@yourusername" required>
+            <input type="text" id="github" placeholder="@yourusername">
+            <p class="info-msg hidden" hidden aria-live="polite"><span class="icon-info"></span><span class="msg">Please enter a valid github address.</span></p>
           </div>
 
           <button type="submit">Generate My Ticket</button>
@@ -72,12 +91,9 @@
       <!-- Form ends -->
 
       <!-- Generated tickets starts -->
-      <section class="ticket-section hidden" hidden>
-        <h2>Congrats, <span class="full-name gradient fw-800">Jonatan Kristof<!-- Full Name --></span>! Your ticket is ready.</h2>
+      <section class="ticket-section hidden" hidden><h2>Congrats, <span class="gradient fw-800 full-name"><!-- Full Name --></span>! Your ticket is ready.</h2>
 
-        <p>We've emailed your ticket to <span
-            class="email-address clr-accent">Testing@gmail.com<!-- Email Address --></span> and will send updates in the
-          run up to the event.</p>
+        <p>We've emailed your ticket to <span id="email-address" class="clr-accent"><!-- Email Address --></span> and will send updates in the run up to the event.</p>
 
         <div class="ticket">
           <img src="./assets/images/pattern-ticket.svg" alt="/">
@@ -90,10 +106,10 @@
               </div>
             </div>
             <div class="user-info">
-              <img src="./assets/images/image-avatar.jpg" alt="Avatar" width="45px" height="45px">
+              <img id="user-icon" src="./assets/images/image-avatar.jpg" alt="Avatar" width="45px" height="45px">
               <div class="user-credentials">
-                <h3>Jonatan Kristof</h3>
-                <p><img src="./assets/images/icon-github.svg" alt="Github" width="15px" height="15px">@jonatankristof0101</p>
+                <h3><span class="full-name"></span></h3>
+                <p><img src="./assets/images/icon-github.svg" alt="Github" width="15px" height="15px"><span id="github-address"></span></p>
               </div>
             </div>
             <div class="ticket-id">
@@ -108,7 +124,7 @@
 
     <footer class="attribution">
       <p>Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.</p>
-      <p>Coded by <a href="#">Elias Jacqmotte</a>.</p>
+      <p>Coded by <a href="https://github.com/elias-jacqmotte">Elias Jacqmotte</a>.</p>
     </footer>
   </div>
 </body>

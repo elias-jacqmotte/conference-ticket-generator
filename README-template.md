@@ -12,11 +12,7 @@ This is a solution to the [Conference ticket generator challenge on Frontend Men
   - [Built with](#built-with)
   - [What I learned](#what-i-learned)
   - [Continued development](#continued-development)
-  - [Useful resources](#useful-resources)
 - [Author](#author)
-- [Acknowledgments](#acknowledgments)
-
-**Note: Delete this note and update the table of contents based on what sections you keep.**
 
 ## Overview
 
@@ -37,20 +33,24 @@ Users should be able to:
 
 ### Screenshot
 
-![](./screenshot.jpg)
+#### Mobile design
 
-Add a screenshot of your solution. The easiest way to do this is to use Firefox to view your project, right-click the page and select "Take a Screenshot". You can choose either a full-height screenshot or a cropped one based on how long the page is. If it's very long, it might be best to crop it.
+![Mobile design form](./assets/images/finished_product/mobile-design-form.png)
+![Mobile design ticket](./assets/images/finished_product/mobile-design-ticket.png)
 
-Alternatively, you can use a tool like [FireShot](https://getfireshot.com/) to take the screenshot. FireShot has a free option, so you don't need to purchase it. 
+#### Desktop design
+![Desktop design form](./assets/images/finished_product/desktop-design-form.png)
+![Desktop design ticket](./assets/images/finished_product/desktop-design-ticket.png)
 
-Then crop/optimize/edit your image however you like, add it to your project, and update the file path in the image above.
+#### Error state
+![Error state](./assets/images/finished_product/state-error.png)
 
-**Note: Delete this note and the paragraphs above when you add your screenshot. If you prefer not to add a screenshot, feel free to remove this entire section.**
+#### Complete form
+![Complete form](./assets/images/finished_product/state-form-complete-desktop.png)
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Live Site URL: [Github pages](https://elias-jacqmotte.github.io/conference-ticket-generator/)
 
 ## My process
 
@@ -77,30 +77,28 @@ After asking ChatGPT, I understood what I did wrong.
 I have set my container to be maximum 100vw big, and have an overflow of hidden. This will make sure that everything which is bigger than 100vw, will be hidden.  
 On the image itself, I have set the width to 'auto' and the height to `100vh` to match the maximum height of the page.
 
+The whole project of itself was quite difficult.  
+I firstly tried the wrong way to access the file system on the computer. I had used an implementation I had found on a forum to call this, but I had forgotten the input "file" exists as well.  
+Implementing this input took a while, since it needs to be completely hidden, since it is hideous.  
+
+Once everything was in place I had some issues scaling the webpage to a larger viewport size.  
+Since the ticket and background elements would go all over the place. 
+Once I had set the position absolutes correctly (as percentages and rems) this issue was fixed.
+
+The upload avatar element in itself was not easy to create as well, since it needs to change when the user has selected a file.  
+The button work in JS could get some additional work, but it functionally works.
+
+I was quick in resolving the problems which were occuring when hovering/focussing.  
+When focused another "border" needs to be added to certain elements.
+To resolve this, I have inherintly set the original elements to have a border, and when hovered added an outline to it.  
+For the div containing the element it was a bit more difficult to get it setup. I had to use the ":focus-within" pseudo-class for this to work.  
+When hovering the background color change was easy.
 
 ### Continued development
 
-Use this section to outline areas that you want to continue focusing on in future projects. These could be concepts you're still not completely comfortable with or techniques you found useful that you want to refine and perfect.
-
-**Note: Delete this note and the content within this section and replace with your own plans for continued development.**
-
-### Useful resources
-
-- [Example resource 1](https://www.example.com) - This helped me for XYZ reason. I really liked this pattern and will use it going forward.
-- [Example resource 2](https://www.example.com) - This is an amazing article which helped me finally understand XYZ. I'd recommend it to anyone still learning this concept.
-
-**Note: Delete this note and replace the list above with resources that helped you during the challenge. These could come in handy for anyone viewing your solution or for yourself when you look back on this project in the future.**
+I would like to improve the JS part of this challenge a bit more.  
+Also I would like this challenge in React, to see how the data can be easily integrated into the page.
 
 ## Author
 
-- Website - [Add your name here](https://www.your-site.com)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
-- Twitter - [@yourusername](https://www.twitter.com/yourusername)
-
-**Note: Delete this note and add/remove/edit lines above based on what links you'd like to share.**
-
-## Acknowledgments
-
-This is where you can give a hat tip to anyone who helped you out on this project. Perhaps you worked in a team or got some inspiration from someone else's solution. This is the perfect place to give them some credit.
-
-**Note: Delete this note and edit this section's content as necessary. If you completed this challenge by yourself, feel free to delete this section entirely.**
+- Frontend Mentor - [@eliasjacqmotte](https://www.frontendmentor.io/profile/elias-jacqmotte)

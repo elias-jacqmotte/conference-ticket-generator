@@ -70,6 +70,14 @@ select {
     }
 }
 
+.sr-only {
+    position: absolute ;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    top: auto;
+    overflow: hidden;
+}
 
 /* ---------------------------- */
 /*      CUSTOM PROPERTIES       */
@@ -88,8 +96,8 @@ select {
     --clr-neut-700: hsl(245, 19%, 35%);
     --clr-neut-900: hsl(248, 70%, 10%);
 
+    --clr-neut-300-pass: hsla(252, 6%, 83%, 0.425);
     --clr-neut-700-pass: hsla(245, 19%, 35%, 0.397);
-
     /* --- Primary --- */
     --clr-orange-500: hsl(7, 88%, 67%);
     --clr-orange-700: hsl(7, 71%, 60%);
@@ -148,9 +156,7 @@ select {
     color: var(--clr-orange-500);
 }
 
-.err-clr {
-    color: var(--clr-orange-700);
-}
+
 
 /* ---------------------------- */
 /*        PAGE SPECIFICS        */
@@ -298,8 +304,20 @@ main section.form form input {
     padding: 1rem;
     background-color: var(--clr-neut-700-pass);
     border: none;
-    outline: 1px solid var(--clr-neut-500);
+    border: 1px solid var(--clr-neut-500);
     border-radius: var(--br-def);
+    color: var(--clr-neut-300);
+}
+
+main section.form form input:hover,
+main section.form .upload:hover {
+    background-color: var(--clr-neut-300-pass);
+}
+
+main section.form form input:focus-visible,
+main section.form form .upload:focus-within {
+    outline: 1px solid var(--clr-neut-500);
+    outline-offset: 2px;
 }
 
 /* Drag and drop zone */
@@ -312,7 +330,8 @@ legend {
     text-align: left;
 }
 
-.upload {
+.upload,
+.view-upload {
     padding-block: 1rem;
     border-radius: var(--br-def);
     border: 1px dashed var(--clr-neut-500);
@@ -324,15 +343,36 @@ legend {
     background-color: var(--clr-neut-700-pass);
 }
 
-.upload button {
+.upload label {
     background-color: var(--clr-neut-700-pass);
     border-radius: var(--br-def);
     width: 50px;
     aspect-ratio: 1;
     border: 1px solid var(--clr-neut-700);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.upload-msg {
+.view-upload img {
+    border-radius: var(--br-def);
+    border: 1px solid var(--clr-neut-500);
+}
+
+.view-upload button {
+    border: none;
+    background: var(--clr-neut-700-pass);
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--br-def);
+    color: var(--clr-neut-300);
+    font-size: 1rem;
+}
+
+.view-upload button:first-child {
+    text-decoration: underline;
+}
+
+.info-msg {
     display: flex;
     padding-block: 0.5rem;
     flex-direction: row;
@@ -347,6 +387,11 @@ button[type="submit"] {
     font-weight: var(--fw-800);
     background-color: var(--clr-orange-500);
     border: none;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--clr-orange-700);
+    box-shadow: 0px 5px var(--clr-orange-500);
 }
 
 /* --------------------------------------------- */
@@ -480,13 +525,20 @@ main section .ticket-content .ticket-id {
 /* --------------------------------------------- */
 /* Errors */
 /* --------------------------------------------- */
-.error-msg {
-    display: flex;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    color: var(--clr-orange-700);
+.icon-info {
+    width: 12px;
+    aspect-ratio: 1;
+    mask: url(./assets/images/icon-info.svg) no-repeat center / contain;
+    background: var(--clr-neut-0);
+}
 
-    img {
-        filter: var(--clr-orange-700);
+.error .info-msg {
+    color: var(--clr-orange-700);
+    .icon-info {
+        background-color: var(--clr-orange-700);
     }
+}
+
+.error input[required] {
+    outline-color: var(--clr-orange-700);
 }
